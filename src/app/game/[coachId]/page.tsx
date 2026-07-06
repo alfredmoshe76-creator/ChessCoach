@@ -10,10 +10,12 @@ import { getAIMove, CoachConfig, AIMoveResult } from "@/lib/chess-engine";
 import Link from "next/link";
 
 interface GamePageProps {
-  coachId: string;
+  params: {
+    coachId: string;
+  };
 }
-
-export default function GamePage({ coachId }: GamePageProps) {
+export default function GamePage({ params }: GamePageProps) {
+  const coachId = params.coachId;
   const coach = getCoachById(coachId);
   const [chess] = useState(() => new Chess());
   const [fen, setFen] = useState(chess.fen());
